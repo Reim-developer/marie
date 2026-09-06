@@ -1,13 +1,9 @@
 from dataclasses import dataclass
-from .nodes import HtmlNode
+from typing import ClassVar
+from .elements.img import Img
+from .nodes import Element
 
 
-@dataclass()
-class Body:
-	children: tuple[HtmlNode, ...]
-
-	@property
-	def serialized(self) -> str:
-		children = "".join(child.serialized for child in self.children)
-
-		return f"<body>{children}</body>"
+@dataclass(kw_only=True)
+class Body(Element[Img]):
+	tag: ClassVar[str] = "body"
