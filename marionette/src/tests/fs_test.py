@@ -24,11 +24,11 @@ def test_get_config_file(mocker: MockerFixture) -> None:
 		"/home/scheherazade/projects/.marionette.toml"
 	)
 
-	mock_working_dir = mocker.patch.object(
+	mock_config_file = mocker.patch.object(
 		target=MarionetteFs,
-		attribute="working_dir",
+		attribute="config_file",
 		autospec=True,
-		return_value="/home/scheherazade/projects",
+		return_value=Path("/home/scheherazade/projects/.marionette.toml"),
 	)
 
 	mocker.patch.object(Path, "exists", return_value=True)
@@ -38,7 +38,7 @@ def test_get_config_file(mocker: MockerFixture) -> None:
 
 	assert result
 	assert result == EXPECT_CONFIG
-	mock_working_dir.assert_called_once()
+	mock_config_file.assert_called_once()
 
 
 def test_has_project_file(mocker: MockerFixture) -> None:
@@ -46,9 +46,9 @@ def test_has_project_file(mocker: MockerFixture) -> None:
 		"/home/scheherazade/projects/.marionette.toml"
 	)
 
-	mock_working_dir = mocker.patch.object(
+	mock_config_file = mocker.patch.object(
 		target=MarionetteFs,
-		attribute="working_dir",
+		attribute="config_file",
 		autospec=True,
 		return_value=EXPECT_CONFIG,
 	)
@@ -64,22 +64,22 @@ def test_has_project_file(mocker: MockerFixture) -> None:
 	result = fs.has_config()
 
 	assert result
-	mock_working_dir.assert_called_once()
+	mock_config_file.assert_called_once()
 
 
 def test_current_working_dir(mocker: MockerFixture) -> None:
 	EXPECT_DIR: Final[Path] = Path("/home/scheherazade/projects")
 	mock_method = mocker.patch.object(
 		target=MarionetteFs,
-		attribute="working_dir",
+		attribute="config_file",
 		autospec=True,
 		return_value=EXPECT_DIR,
 	)
 
 	fs = MarionetteFs()
-	working_dir = fs.working_dir()
+	config_file = fs.config_file()
 
-	assert working_dir == EXPECT_DIR
+	assert config_file == EXPECT_DIR
 
 	mock_method.assert_called_once()
 	mock_method.assert_called_once_with(fs)
