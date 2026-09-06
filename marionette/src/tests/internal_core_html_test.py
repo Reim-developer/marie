@@ -1,4 +1,6 @@
-from marionette.core.internal.html import Html, Head, Body
+from marionette.core.internal.html import Html
+from marionette.core.internal.body import Body
+from marionette.core.internal.head import Head
 from marionette.core.internal.elements.img import Img
 from marionette.core.internal.elements.title import Title
 from pytest import raises
