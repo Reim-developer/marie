@@ -1,6 +1,6 @@
 def attrs(**attrs: str | None) -> str:
 	return "".join(
-		f' {name}="{value}"'
+		f' {name.removesuffix("_")}="{value}"'
 		for name, value in attrs.items()
 		if value is not None
 	)
