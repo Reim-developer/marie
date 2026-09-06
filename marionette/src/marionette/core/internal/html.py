@@ -14,9 +14,11 @@ class Html:
 		return (
 			"<!DOCTYPE html>"
 			f'<html lang="{self.lang}">'
-			f"<head>"
-			f"<title>{self.head.title}</title>"
-			f"</head>"
+			f"{self.head.serialized}"
 			f"{self.body.serialized}"
 			f"</html>"
 		)
+
+	@property
+	def serialized_bytes(self) -> bytes:
+		return self.serialized.encode("utf-8")
